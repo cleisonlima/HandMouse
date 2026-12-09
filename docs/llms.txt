@@ -22,6 +22,7 @@ Informações oficiais sobre o AI Virtual Mouse Controller, criado por Guilherme
 ## Fatos essenciais
 
 - Autor: Guilherme Moraes Franco (GitHub: ognistie)
+- Licença: MIT
 - Plataformas: Windows 10/11, macOS e Linux X11; Wayland possui suporte limitado
 - Privacidade: imagens da webcam não são enviadas nem persistidas
 - Instalação: `pip install ai-virtual-mouse-controller`

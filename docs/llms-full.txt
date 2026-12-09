@@ -25,6 +25,10 @@ Requisitos: Python 3.10 ou mais novo (testado até 3.14) e webcam. Instale com `
 
 Windows 10/11 funciona sem preparação adicional. No macOS, o usuário deve conceder permissões de Câmera e Acessibilidade. No Linux, X11 é recomendado; o suporte no Wayland é limitado pelo PyAutoGUI.
 
+## Privacidade e licença
+
+O projeto não usa nuvem, não envia telemetria e não persiste imagens da webcam. O código é distribuído sob licença MIT e foi criado por Guilherme Moraes Franco.
+
 ## Fontes canônicas
 
 - Site: https://ognistie.github.io/ai-virtual-mouse-controller/
