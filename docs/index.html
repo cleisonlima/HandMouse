@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="google-site-verification" content="tviX2OQNAAVt1c9A2BWVsS2HNWF11ntSIeX0x3GnPp8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>AI Virtual Mouse Controller — mouse por gestos com webcam</title>
+  <meta
+    name="description"
+    content="Controle o cursor, cliques e apresentações com gestos da mão. Um projeto open source em Python, MediaPipe e OpenCV, executado localmente."
+  >
+  <meta name="author" content="Guilherme Moraes Franco">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f6f7f5">
+  <link rel="canonical" href="https://ognistie.github.io/ai-virtual-mouse-controller/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="AI Virtual Mouse Controller">
+  <meta property="og:title" content="AI Virtual Mouse Controller">
+  <meta
+    property="og:description"
+    content="Transforme gestos naturais da mão em comandos do computador com visão computacional executada localmente."
+  >
+  <meta property="og:url" content="https://ognistie.github.io/ai-virtual-mouse-controller/">
+  <meta property="og:image" content="https://ognistie.github.io/ai-virtual-mouse-controller/assets/img/avmc-demo-poster.jpg">
+  <meta property="og:image:alt" content="AI Virtual Mouse Controller reconhecendo gestos da mão pela webcam">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Virtual Mouse Controller — controle por gestos">
+  <meta name="twitter:description" content="Controle cursor, cliques e apresentações com gestos da mão usando uma webcam.">
+  <meta name="twitter:image" content="https://ognistie.github.io/ai-virtual-mouse-controller/assets/img/avmc-demo-poster.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ognistie.github.io/ai-virtual-mouse-controller/#website",
+        "url": "https://ognistie.github.io/ai-virtual-mouse-controller/",
+        "name": "AI Virtual Mouse Controller",
+        "inLanguage": "pt-BR"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ognistie.github.io/ai-virtual-mouse-controller/#software",
+        "name": "AI Virtual Mouse Controller",
+        "url": "https://ognistie.github.io/ai-virtual-mouse-controller/",
+        "downloadUrl": "https://pypi.org/project/ai-virtual-mouse-controller/",
+        "codeRepository": "https://github.com/ognistie/ai-virtual-mouse-controller",
+        "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Gesture-based computer input and accessibility tool",
+        "operatingSystem": "Windows 10, Windows 11, macOS, Linux X11",
+        "softwareRequirements": "Python 3.10+ and a webcam",
+        "description": "Aplicativo open source que usa visão computacional para controlar o cursor, cliques e apresentações com gestos da mão.",
+        "image": "https://ognistie.github.io/ai-virtual-mouse-controller/assets/img/avmc-demo-poster.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Guilherme Moraes Franco",
+          "url": "https://github.com/ognistie"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isAccessibleForFree": true,
+        "inLanguage": "pt-BR"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="assets/css/style.css?v=20260730-vote-qr">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+  <a class="skip-link" href="#content">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="AI Virtual Mouse Controller — início">
+        <span class="brand-symbol" aria-hidden="true">
+          <img src="assets/img/mouse-cursor-brand.jpg" alt="" width="128" height="128">
+        </span>
+        <span class="brand-copy">
+          <strong>AI Virtual Mouse</strong>
+          <small>Controller</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#overview">O projeto</a>
+        <a href="#technology">Tecnologia</a>
+        <a href="#gestures">Gestos</a>
+        <a href="#demo">Demonstração</a>
+        <a href="#install">Instalar</a>
+        <a href="usage.html">Guia de uso</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Ativar tema escuro">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+        <a
+          class="button button-quiet nav-github"
+          href="https://github.com/ognistie/ai-virtual-mouse-controller"
+          target="_blank"
+          rel="noopener"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1>AI Virtual Mouse Controller: seu computador responde à sua mão</h1>
+
+        <p class="hero-lede">
+          Controle o cursor, execute cliques e acione comandos com gestos naturais.
+          Este mouse virtual usa visão computacional em tempo real e precisa apenas
+          de uma webcam.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#install">
+            Começar agora <span aria-hidden="true">→</span>
+          </a>
+          <a class="button button-secondary" href="#gestures">Explorar gestos</a>
+        </div>
+      </div>
+
+      <div class="tracking-panel" aria-label="Painel ilustrativo do sistema de rastreamento">
+        <div class="tracking-toolbar">
+          <span>AVMC / gesture control</span>
+          <span class="tracking-status"><i aria-hidden="true"></i> processamento local</span>
+        </div>
+
+        <div class="tracking-layout">
+          <div class="tracking-gesture-list" aria-label="Gestos disponíveis">
+            <button type="button" data-gesture-pose="open_hand" aria-pressed="true">
+              <span>01</span>
+              <strong>Mover</strong>
+              <small>Máo aberta</small>
+            </button>
+            <button type="button" data-gesture-pose="pinch" aria-pressed="false">
+              <span>02</span>
+              <strong>Clicar</strong>
+              <small>Pinça</small>
+            </button>
+            <button type="button" data-gesture-pose="pinch_middle" aria-pressed="false">
+              <span>03</span>
+              <strong>Clique direito</strong>
+              <small>Polegar + médio</small>
+            </button>
+            <button type="button" data-gesture-pose="peace" aria-pressed="false">
+              <span>04</span>
+              <strong>Abrir</strong>
+              <small>Sinal de paz</small>
+            </button>
+            <button type="button" data-gesture-pose="fist" aria-pressed="false">
+              <span>05</span>
+              <strong>Pausar</strong>
+              <small>Punho</small>
+            </button>
+          </div>
+
+          <div class="tracking-hand" aria-hidden="true">
+            <span class="tracking-axis tracking-axis-x"></span>
+            <span class="tracking-axis tracking-axis-y"></span>
+            <canvas id="heroHandCanvas" width="420" height="420"></canvas>
+            <small>21 pontos · coordenadas XYZ</small>
+          </div>
+
+          <div class="tracking-output">
+            <article class="tracking-module tracking-primary">
+              <span>gesto reconhecido</span>
+              <strong id="heroGestureName">OPEN_HAND</strong>
+              <small id="heroGestureCue">mão aberta</small>
+            </article>
+            <span class="tracking-flow" aria-hidden="true">↓</span>
+            <article class="tracking-module">
+              <span>ação do sistema</span>
+              <strong id="heroActionName">MOVE</strong>
+              <small id="heroActionDetail">move o cursor com suavização adaptativa</small>
+            </article>
+            <div class="tracking-response" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tracking-footer">
+          <span>capturar</span>
+          <span>interpretar</span>
+          <span>reproduzir ação</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section overview" id="overview">
+      <div class="section-label">O projeto</div>
+      <div class="overview-grid">
+        <div>
+          <h2>Um mouse virtual com gestos, construído sobre visão computacional.</h2>
+        </div>
+        <div class="overview-copy">
+          <p>
+            A webcam identifica a posição da mão. O sistema interpreta a postura e
+            converte a intenção em eventos reais do sistema operacional, como mover,
+            clicar, arrastar e avançar slides.
+          </p>
+          <p>
+            Tudo acontece localmente, sem conta, servidor externo ou envio do vídeo
+            para a nuvem. O projeto é aberto e pode ser ajustado para diferentes
+            câmeras, telas e formas de interação.
+          </p>
+          <p lang="en">
+            AI Virtual Mouse Controller is an open-source Python application that
+            turns real-time hand gestures into mouse movement, clicks, drag-and-drop,
+            and presentation controls using OpenCV, MediaPipe Hands, and PyAutoGUI.
+          </p>
+          <a class="text-link" href="usage.html">
+            Ler o guia completo <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <article class="press-feature" aria-labelledby="pressTitle">
+        <a
+          class="press-editorial"
+          href="https://feitobr.com.br/blog/quando-a-mao-vira-mouse-o-jovem-brasileiro-que-quer-reinventar-a-forma-de-usar-o-computador"
+          target="_blank"
+          rel="noopener"
+          aria-label="Ler a matéria completa no FeitoBR"
+        >
+          <div class="press-editorial-head">
+            <span>FeitoBR / perfil</span>
+            <span>24.06.2026</span>
+          </div>
+          <div class="press-editorial-quote">
+            <blockquote>
+              “Por que continuamos interagindo com computadores quase da mesma
+              forma há décadas?”
+            </blockquote>
+            <p>A pergunta que abriu caminho para o AI Virtual Mouse.</p>
+          </div>
+          <dl class="press-facts">
+            <div>
+              <dt>18 anos</dt>
+              <dd>criador</dd>
+            </div>
+            <div>
+              <dt>Osasco</dt>
+              <dd>origem</dd>
+            </div>
+            <div>
+              <dt>PyPI</dt>
+              <dd>disponível</dd>
+            </div>
+          </dl>
+          <div class="press-topics" aria-label="Temas abordados na matéria">
+            <span>Acessibilidade</span>
+            <span>Ergonomia</span>
+            <span>Interação</span>
+          </div>
+        </a>
+        <div class="press-content">
+          <div class="press-meta">
+            <span>Na imprensa</span>
+            <span>FeitoBR · 24 jun 2026</span>
+          </div>
+          <h3 id="pressTitle">
+            Quando a mão vira mouse: o jovem brasileiro que quer reinventar a
+            forma de usar o computador.
+          </h3>
+          <p>
+            A FeitoBR conta como Guilherme Moraes Franco transformou uma
+            inquietação sobre interfaces tradicionais em uma ferramenta de
+            visão computacional. A reportagem percorre a origem do projeto em
+            Osasco, o trabalho para tornar os gestos naturais e suas
+            possibilidades em acessibilidade, ergonomia e novas formas de
+            interação.
+          </p>
+          <a
+            class="text-link"
+            href="https://feitobr.com.br/blog/quando-a-mao-vira-mouse-o-jovem-brasileiro-que-quer-reinventar-a-forma-de-usar-o-computador"
+            target="_blank"
+            rel="noopener"
+          >
+            Ler matéria completa <span aria-hidden="true">↗</span>
+          </a>
+          <div class="press-vote-card">
+            <a
+              class="press-vote-qr"
+              href="https://feitobr.com.br/produtos/50dbbe01-15b2-4acd-b968-099254726824"
+              target="_blank"
+              rel="noopener"
+              aria-label="Abrir a página de votação do AI Virtual Mouse Controller no FeitoBR"
+            >
+              <img
+                src="assets/img/feitobr-vote-qr.png"
+                alt="QR Code para votar no AI Virtual Mouse Controller no FeitoBR"
+                width="180"
+                height="180"
+                loading="lazy"
+              >
+            </a>
+            <div class="press-vote-copy">
+              <span class="press-vote-kicker">FeitoBR · votação</span>
+              <h4>Apoie o projeto</h4>
+              <p>Escaneie o QR Code ou abra a página para votar no AI Virtual Mouse Controller.</p>
+              <a
+                class="button button-primary"
+                href="https://feitobr.com.br/produtos/50dbbe01-15b2-4acd-b968-099254726824"
+                target="_blank"
+                rel="noopener"
+              >
+                Votar no projeto <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section technology" id="technology">
+      <div class="section-heading">
+        <div>
+          <div class="section-label">Tecnologia</div>
+          <h2>A tecnologia certa em cada etapa.</h2>
+        </div>
+        <p>
+          Seis componentes formam um pipeline local, rápido e fácil de evoluir.
+        </p>
+      </div>
+
+      <div class="stack-list">
+        <article class="stack-item">
+          <h3>Python</h3>
+          <span class="stack-role">Aplicação</span>
+          <p>Organiza o ciclo de execução e conecta todos os módulos do projeto.</p>
+        </article>
+        <article class="stack-item">
+          <h3>OpenCV</h3>
+          <span class="stack-role">Captura</span>
+          <p>Lê a webcam continuamente e prepara cada frame para análise.</p>
+        </article>
+        <article class="stack-item">
+          <h3>MediaPipe Hands</h3>
+          <span class="stack-role">Rastreamento</span>
+          <p>Identifica 21 pontos da mão e entrega sua posição em tempo real.</p>
+        </article>
+        <article class="stack-item">
+          <h3>Motor de gestos + One Euro Filter</h3>
+          <span class="stack-role">Interpretação</span>
+          <p>Reconhece a intenção e estabiliza o movimento sem adicionar atraso perceptível.</p>
+        </article>
+        <article class="stack-item">
+          <h3>PyAutoGUI</h3>
+          <span class="stack-role">Controle</span>
+          <p>Reproduz movimento, cliques e arrasto no sistema operacional.</p>
+        </article>
+        <article class="stack-item">
+          <h3>PySide6 + ModernGL</h3>
+          <span class="stack-role">Overlay</span>
+          <p>Exibe a mão holográfica opcional sobre o desktop.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section gestures" id="gestures">
+      <div class="section-heading">
+        <div>
+          <div class="section-label">Gestos</div>
+          <h2>Cinco gestos. Comandos diretos.</h2>
+        </div>
+        <p>
+          O vocabulário visual foi desenhado para ser fácil de memorizar e difícil
+          de acionar por acidente.
+        </p>
+      </div>
+
+      <div class="gesture-gallery">
+        <article class="gesture-card">
+          <img
+            src="assets/img/gesture_move_real.png"
+            alt="Mão aberta usada para mover o cursor"
+            loading="lazy"
+            width="640"
+            height="360"
+          >
+          <div>
+            <code>MOVE</code>
+            <h3>Mão aberta · mover</h3>
+            <p>Quatro dedos levantados controlam o cursor. O filtro adaptativo reduz tremores sem deixar o movimento lento.</p>
+          </div>
+        </article>
+        <article class="gesture-card">
+          <img
+            src="assets/img/gesture_left_click_real.png"
+            alt="Pinça entre polegar e indicador para clique esquerdo"
+            loading="lazy"
+            width="640"
+            height="360"
+          >
+          <div>
+            <code>CLICK / DRAG</code>
+            <h3>Pinça · clicar ou arrastar</h3>
+            <p>Encoste indicador e polegar para clicar. Sustente a pinça para iniciar o arrasto e solte para concluir.</p>
+          </div>
+        </article>
+        <article class="gesture-card">
+          <img
+            src="assets/img/gesture_left_click_real.png"
+            alt="Gesto de clique direito com polegar e dedo médio"
+            loading="lazy"
+            width="640"
+            height="360"
+          >
+          <div>
+            <code>RIGHT_CLICK</code>
+            <h3>Pinça com o médio · menu</h3>
+            <p>Encoste o dedo médio no polegar, mantendo o indicador afastado, para abrir o menu de contexto.</p>
+          </div>
+        </article>
+        <article class="gesture-card">
+          <img
+            src="assets/img/gesture_double_click_real.png"
+            alt="Sinal de paz usado para duplo clique"
+            loading="lazy"
+            width="640"
+            height="360"
+          >
+          <div>
+            <code>DOUBLE_CLICK</code>
+            <h3>Sinal de paz · abrir</h3>
+            <p>Mostre indicador e médio para disparar dois cliques com intervalo controlado pelo sistema.</p>
+          </div>
+        </article>
+        <article class="gesture-card">
+          <img
+            src="assets/img/gesture_pause_real.png"
+            alt="Punho fechado usado para pausar o cursor"
+            loading="lazy"
+            width="640"
+            height="360"
+          >
+          <div>
+            <code>PAUSE</code>
+            <h3>Punho fechado · pausar</h3>
+            <p>Congele o cursor enquanto reposiciona a mão. Retirar a mão do quadro também interrompe o controle.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section demo" id="demo">
+      <div class="demo-intro">
+        <div>
+          <div class="section-label section-label-inverse">Demonstração</div>
+          <h2>Como é usar o AI Virtual Mouse Controller.</h2>
+        </div>
+      </div>
+
+      <video
+        class="demo-video"
+        controls
+        muted
+        playsinline
+        preload="metadata"
+        poster="assets/img/avmc-demo-poster.jpg"
+        aria-label="Demonstração do AI Virtual Mouse Controller em uso"
+        aria-describedby="demoCaption"
+      >
+        <source src="assets/video/avmc-demo.mp4" type="video/mp4">
+        Seu navegador não oferece suporte à reprodução deste vídeo.
+      </video>
+      <p class="demo-caption" id="demoCaption">
+        Controle de cursor, desenho, apresentações e navegação executados por
+        gestos em tempo real.
+      </p>
+    </section>
+
+    <section class="section install" id="install">
+      <div class="install-heading">
+        <div>
+          <div class="section-label">Instalação</div>
+          <h2>Instale e execute em poucos minutos.</h2>
+        </div>
+        <div class="install-summary">
+          <p>Compatível com Python 3.10 ou mais novo (incluindo 3.14). Assista ao passo a passo ou copie os comandos para o seu sistema.</p>
+          <div class="install-links">
+            <a class="text-link" href="usage.html">Instalação passo a passo <span aria-hidden="true">→</span></a>
+            <a
+              class="text-link"
+              href="https://github.com/ognistie/ai-virtual-mouse-controller"
+              target="_blank"
+              rel="noopener"
+            >
+              Ver repositório <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <video
+        class="installation-video"
+        controls
+        preload="metadata"
+        poster="assets/img/instalacao-avmc-poster.jpg"
+        aria-label="Vídeo demonstrando a instalação do AI Virtual Mouse Controller"
+      >
+        <source src="assets/video/instalacao-avmc.mp4" type="video/mp4">
+        Seu navegador não oferece suporte à reprodução deste vídeo.
+      </video>
+
+      <div class="terminal installation-terminal">
+        <div class="terminal-tabs">
+          <div class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="terminal-tablist" role="tablist" aria-label="Métodos de instalação">
+            <button
+              id="tab-pypi"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="install-pypi"
+              data-tab="pypi"
+            >PyPI</button>
+            <button
+              id="tab-windows"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="install-windows"
+              data-tab="windows"
+            >Windows</button>
+            <button
+              id="tab-unix"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="install-unix"
+              data-tab="unix"
+            >macOS / Linux</button>
+          </div>
+          <button class="copy-button" type="button" data-copy-target="install-pypi">Copiar</button>
+        </div>
+        <pre id="install-pypi" role="tabpanel" aria-labelledby="tab-pypi" data-tab-panel="pypi"><code>pip install ai-virtual-mouse-controller
+avmc</code></pre>
+        <pre id="install-windows" role="tabpanel" aria-labelledby="tab-windows" data-tab-panel="windows" hidden><code>git clone https://github.com/ognistie/ai-virtual-mouse-controller.git
+cd ai-virtual-mouse-controller
+py -m pip install -r requirements.txt
+py main.py</code></pre>
+        <pre id="install-unix" role="tabpanel" aria-labelledby="tab-unix" data-tab-panel="unix" hidden><code>git clone https://github.com/ognistie/ai-virtual-mouse-controller.git
+cd ai-virtual-mouse-controller
+python3 -m pip install -r requirements.txt
+python3 main.py</code></pre>
+      </div>
+
+    </section>
+
+    <section class="section final-cta">
+      <div class="final-copy">
+        <div class="section-label">Código aberto</div>
+        <h2>Experimente, adapte e contribua.</h2>
+        <p>
+        </p>
+      </div>
+      <div class="repository-card">
+        <a
+          class="repository-qr"
+          href="https://github.com/ognistie/ai-virtual-mouse-controller"
+          target="_blank"
+          rel="noopener"
+          aria-label="Abrir o repositório do AI Virtual Mouse Controller no GitHub"
+        >
+          <img
+            src="assets/img/github-repository-qr.png"
+            alt="QR Code para acessar o repositório no GitHub"
+            width="180"
+            height="180"
+            loading="lazy"
+          >
+        </a>
+        <div>
+          <span class="repository-kicker">github.com/ognistie</span>
+          <p>Escaneie o QR Code ou acesse diretamente pelo navegador.</p>
+          <div class="final-actions">
+            <a
+              class="button button-primary"
+              href="https://github.com/ognistie/ai-virtual-mouse-controller"
+              target="_blank"
+              rel="noopener"
+            >
+              Acessar GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-secondary" href="usage.html">Guia de uso</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <a class="brand" href="#top" aria-label="Voltar ao início">
+        <span class="brand-symbol" aria-hidden="true">
+          <img src="assets/img/mouse-cursor-brand.jpg" alt="" width="128" height="128">
+        </span>
+        <span class="brand-copy">
+          <strong>AI Virtual Mouse</strong>
+          <small>Controller</small>
+        </span>
+      </a>
+      <div class="footer-links">
+        <a href="#overview">O projeto</a>
+        <a href="#technology">Tecnologia</a>
+        <a href="#gestures">Gestos</a>
+        <a href="#install">Instalar</a>
+        <a href="usage.html">Guia</a>
+      </div>
+      <p>Open source · feito no Brasil</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/hand-viz.js?v=20260730-gesture-fix" defer></script>
+  <script src="assets/js/main.js?v=20260728-layout-fix" defer></script>
+</body>
+</html>

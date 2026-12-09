@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Guia de uso — AI Virtual Mouse Controller</title>
+  <meta
+    name="description"
+    content="Instale, configure e use o AI Virtual Mouse Controller no Windows, macOS ou Linux."
+  >
+  <meta name="author" content="Guilherme Moraes Franco">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f6f7f5">
+  <link rel="canonical" href="https://ognistie.github.io/ai-virtual-mouse-controller/usage.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="AI Virtual Mouse Controller">
+  <meta property="og:title" content="Guia de uso — AI Virtual Mouse Controller">
+  <meta property="og:description" content="Instalação, gestos, configuração e solução de problemas no Windows, macOS e Linux.">
+  <meta property="og:url" content="https://ognistie.github.io/ai-virtual-mouse-controller/usage.html">
+  <meta property="og:image" content="https://ognistie.github.io/ai-virtual-mouse-controller/assets/img/instalacao-avmc-poster.jpg">
+  <meta property="og:image:alt" content="Guia de instalação do AI Virtual Mouse Controller">
+  <meta property="article:modified_time" content="2026-07-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Guia de uso — AI Virtual Mouse Controller">
+  <meta name="twitter:description" content="Instale, configure e use o controle de mouse por gestos no Windows, macOS ou Linux.">
+  <meta name="twitter:image" content="https://ognistie.github.io/ai-virtual-mouse-controller/assets/img/instalacao-avmc-poster.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://ognistie.github.io/ai-virtual-mouse-controller/usage.html#guide",
+        "headline": "Guia de uso do AI Virtual Mouse Controller",
+        "description": "Instalação, configuração, gestos e solução de problemas do AI Virtual Mouse Controller.",
+        "url": "https://ognistie.github.io/ai-virtual-mouse-controller/usage.html",
+        "image": "https://ognistie.github.io/ai-virtual-mouse-controller/assets/img/instalacao-avmc-poster.jpg",
+        "dateModified": "2026-07-30",
+        "inLanguage": "pt-BR",
+        "author": {
+          "@type": "Person",
+          "name": "Guilherme Moraes Franco",
+          "url": "https://github.com/ognistie"
+        },
+        "about": {
+          "@id": "https://ognistie.github.io/ai-virtual-mouse-controller/#software"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Virtual Mouse Controller",
+            "item": "https://ognistie.github.io/ai-virtual-mouse-controller/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guia de uso",
+            "item": "https://ognistie.github.io/ai-virtual-mouse-controller/usage.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="assets/css/style.css?v=20260730-vote-qr">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+  <a class="skip-link" href="#guide-content">Ir para o guia</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="AI Virtual Mouse Controller — início">
+        <span class="brand-symbol" aria-hidden="true">
+          <img src="assets/img/mouse-cursor-brand.jpg" alt="" width="128" height="128">
+        </span>
+        <span class="brand-copy">
+          <strong>AI Virtual Mouse</strong>
+          <small>Controller</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="index.html#overview">O projeto</a>
+        <a href="#quickstart">Início rápido</a>
+        <a href="#install-windows">Windows</a>
+        <a href="#gestures-guide">Gestos</a>
+        <a href="#configuration">Configuração</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Ativar tema escuro">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+        <a
+          class="button button-quiet nav-github"
+          href="https://github.com/ognistie/ai-virtual-mouse-controller"
+          target="_blank"
+          rel="noopener"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="guide-content">
+    <section class="docs-hero">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Guia de instalação e operação
+      </div>
+      <h1>Do primeiro comando ao primeiro gesto.</h1>
+      <p>
+        Um guia direto para instalar o projeto, liberar as permissões necessárias
+        e começar a controlar o computador com a mão.
+      </p>
+      <div class="docs-meta">
+        <span>Python 3.10 ou mais novo</span>
+        <span>Windows · macOS · Linux X11</span>
+        <span>Tempo estimado: 10–15 min</span>
+      </div>
+    </section>
+
+    <div class="docs-layout">
+      <aside class="docs-sidebar" aria-label="Índice do guia">
+        <strong>Neste guia</strong>
+        <nav>
+          <a href="#quickstart">Início rápido</a>
+          <a href="#requirements">Pré-requisitos</a>
+          <a href="#install-windows">Instalar no Windows</a>
+          <a href="#install-unix">macOS e Linux</a>
+          <a href="#first-run">Primeira execução</a>
+          <a href="#gestures-guide">Gestos</a>
+          <a href="#daily-use">Uso diário</a>
+          <a href="#configuration">Configuração</a>
+          <a href="#troubleshooting">Soluções</a>
+        </nav>
+      </aside>
+
+      <div class="docs-content">
+        <section class="docs-section" id="quickstart">
+          <div class="section-label">Início rápido</div>
+          <h2>A forma mais curta de começar.</h2>
+          <p class="docs-lede">
+            Se o Python já está instalado, use o pacote publicado no PyPI. A webcam
+            será solicitada quando o aplicativo iniciar.
+          </p>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span>terminal</span>
+              <button type="button" data-copy-target="quick-command">Copiar</button>
+            </div>
+            <pre id="quick-command"><code>pip install ai-virtual-mouse-controller
+avmc</code></pre>
+          </div>
+
+          <div class="quick-grid">
+            <article class="quick-card">
+              <span>01</span>
+              <h3>Instale</h3>
+              <p>O pacote baixa as dependências principais.</p>
+            </article>
+            <article class="quick-card">
+              <span>02</span>
+              <h3>Autorize</h3>
+              <p>Libere câmera e acessibilidade quando solicitado.</p>
+            </article>
+            <article class="quick-card">
+              <span>03</span>
+              <h3>Posicione</h3>
+              <p>Mantenha a mão a aproximadamente 50 cm da webcam.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="docs-section" id="requirements">
+          <div class="section-label">Pré-requisitos</div>
+          <h2>Confira o ambiente antes de instalar.</h2>
+          <p class="docs-lede">
+            O processamento roda no computador. Uma GPU dedicada não é necessária.
+          </p>
+
+          <div class="requirements-grid">
+            <article class="requirement-card">
+              <span>Sistema</span>
+              <h3>Windows, macOS ou Linux</h3>
+              <p>Linux funciona melhor em sessões X11.</p>
+            </article>
+            <article class="requirement-card">
+              <span>Runtime</span>
+              <h3>Python 3.10 ou mais novo</h3>
+              <p>Testado do Python 3.10 ao 3.14.</p>
+            </article>
+            <article class="requirement-card">
+              <span>Entrada</span>
+              <h3>Webcam integrada ou USB</h3>
+              <p>Iluminação frontal melhora a estabilidade.</p>
+            </article>
+          </div>
+
+          <div class="doc-callout">
+            <strong>MediaPipe:</strong> instalado automaticamente junto com o projeto,
+            com o modelo de mão incluso. Não é necessário instalar nada manualmente.
+          </div>
+        </section>
+
+        <section class="docs-section" id="install-windows">
+          <div class="section-label">Windows</div>
+          <h2>Instalação pelo PowerShell.</h2>
+          <p class="docs-lede">
+            Use o pacote do PyPI para uso normal. Clone o repositório apenas se quiser
+            estudar ou modificar o código.
+          </p>
+
+          <div class="steps">
+            <article class="step">
+              <span class="step-number">01</span>
+              <div class="step-body">
+                <h3>Confirme a versão do Python</h3>
+                <p>Abra o PowerShell e execute:</p>
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>powershell</span>
+                    <button type="button" data-copy-target="windows-python">Copiar</button>
+                  </div>
+                  <pre id="windows-python"><code>py -3.11 --version</code></pre>
+                </div>
+                <p>Se o comando não existir, instale o Python 3.11 pelo site oficial e marque a opção para adicionar o Python ao PATH.</p>
+              </div>
+            </article>
+
+            <article class="step">
+              <span class="step-number">02</span>
+              <div class="step-body">
+                <h3>Crie um ambiente virtual</h3>
+                <p>O ambiente isola as bibliotecas deste projeto.</p>
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>powershell</span>
+                    <button type="button" data-copy-target="windows-venv">Copiar</button>
+                  </div>
+                  <pre id="windows-venv"><code>py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1</code></pre>
+                </div>
+              </div>
+            </article>
+
+            <article class="step">
+              <span class="step-number">03</span>
+              <div class="step-body">
+                <h3>Instale e execute</h3>
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>powershell · ambiente ativo</span>
+                    <button type="button" data-copy-target="windows-install">Copiar</button>
+                  </div>
+                  <pre id="windows-install"><code>pip install ai-virtual-mouse-controller
+avmc</code></pre>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="doc-callout">
+            Se o PowerShell bloquear <code>Activate.ps1</code>, execute uma vez:
+            <code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</code>.
+          </div>
+        </section>
+
+        <section class="docs-section" id="install-unix">
+          <div class="section-label">macOS e Linux</div>
+          <h2>Instalação pelo terminal.</h2>
+
+          <div class="steps">
+            <article class="step">
+              <span class="step-number">macOS</span>
+              <div class="step-body">
+                <h3>Crie o ambiente e instale</h3>
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>zsh</span>
+                    <button type="button" data-copy-target="mac-install">Copiar</button>
+                  </div>
+                  <pre id="mac-install"><code>python3.11 -m venv .venv
+source .venv/bin/activate
+pip install ai-virtual-mouse-controller
+avmc</code></pre>
+                </div>
+                <p>Na primeira execução, libere Câmera e Acessibilidade em Ajustes do Sistema → Privacidade e Segurança.</p>
+              </div>
+            </article>
+
+            <article class="step">
+              <span class="step-number">Linux</span>
+              <div class="step-body">
+                <h3>Instale os pacotes do sistema</h3>
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>ubuntu / debian · X11</span>
+                    <button type="button" data-copy-target="linux-install">Copiar</button>
+                  </div>
+                  <pre id="linux-install"><code>sudo apt install scrot python3-tk python3-dev libegl1
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install ai-virtual-mouse-controller
+avmc</code></pre>
+                </div>
+                <p>O PyAutoGUI possui suporte limitado em Wayland. Use uma sessão X11 quando possível.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="docs-section" id="first-run">
+          <div class="section-label">Primeira execução</div>
+          <h2>Prepare a câmera e teste o movimento.</h2>
+
+          <div class="steps">
+            <article class="step">
+              <span class="step-number">01</span>
+              <div class="step-body">
+                <h3>Posicione a mão</h3>
+                <p>Fique a aproximadamente 50 cm da webcam, com luz vindo da frente. Mantenha mão, punho e dedos dentro do enquadramento.</p>
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-number">02</span>
+              <div class="step-body">
+                <h3>Abra a mão</h3>
+                <p>O cursor deve acompanhar o centro da mão. Faça movimentos amplos e lentos na primeira tentativa.</p>
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-number">03</span>
+              <div class="step-body">
+                <h3>Encerre corretamente</h3>
+                <p>Pressione <code>ESC</code> com a janela da câmera ativa. Isso libera a webcam e encerra os recursos do aplicativo.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="docs-section" id="gestures-guide">
+          <div class="section-label">Gestos</div>
+          <h2>O vocabulário básico da interação.</h2>
+          <p class="docs-lede">
+            Os cliques são disparados quando os dedos se encostam, reproduzindo a
+            resposta imediata de um botão físico.
+          </p>
+
+          <div class="gesture-guide">
+            <article class="gesture-row">
+              <img
+                src="assets/img/gesture_move_real.png"
+                alt="Mão aberta para mover o cursor"
+                loading="lazy"
+                width="640"
+                height="360"
+              >
+              <div>
+                <h3>Mão aberta · mover</h3>
+                <p>Quatro dedos para cima movimentam o cursor. Use o punho para conduzir o gesto sem cansar os dedos.</p>
+              </div>
+            </article>
+            <article class="gesture-row">
+              <img
+                src="assets/img/gesture_left_click_real.png"
+                alt="Pinça entre indicador e polegar para clicar"
+                loading="lazy"
+                width="640"
+                height="360"
+              >
+              <div>
+                <h3>Pinça · clicar ou arrastar</h3>
+                <p>Encoste indicador e polegar para clicar. Sustente a pinça por cerca de 1,5 segundo para iniciar um arrasto.</p>
+              </div>
+            </article>
+            <article class="gesture-row">
+              <img
+                src="assets/img/gesture_left_click_real.png"
+                alt="Pinça entre dedo médio e polegar para clique direito"
+                loading="lazy"
+                width="640"
+                height="360"
+              >
+              <div>
+                <h3>Pinça com o médio · clique direito</h3>
+                <p>Encoste o dedo médio no polegar e mantenha o indicador afastado para abrir o menu de contexto.</p>
+              </div>
+            </article>
+            <article class="gesture-row">
+              <img
+                src="assets/img/gesture_double_click_real.png"
+                alt="Sinal de paz para duplo clique"
+                loading="lazy"
+                width="640"
+                height="360"
+              >
+              <div>
+                <h3>Sinal de paz · duplo clique</h3>
+                <p>Mostre indicador e médio e conclua o gesto para disparar um duplo clique.</p>
+              </div>
+            </article>
+            <article class="gesture-row">
+              <img
+                src="assets/img/gesture_pause_real.png"
+                alt="Punho fechado para pausar o cursor"
+                loading="lazy"
+                width="640"
+                height="360"
+              >
+              <div>
+                <h3>Punho fechado · pausa</h3>
+                <p>Congele o cursor enquanto reposiciona a mão. Retire a mão do quadro para uma pausa automática.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="docs-section" id="daily-use">
+          <div class="section-label">Uso diário</div>
+          <h2>Atalhos disponíveis durante a execução.</h2>
+
+          <div class="config-list">
+            <div class="config-item">
+              <code>H</code>
+              <p>Liga ou desliga o overlay holográfico 3D.</p>
+            </div>
+            <div class="config-item">
+              <code>S</code>
+              <p>Abre ou fecha o painel de configurações em tempo real.</p>
+            </div>
+            <div class="config-item">
+              <code>T</code>
+              <p>Alterna a janela da câmera sempre no topo.</p>
+            </div>
+            <div class="config-item">
+              <code>Z</code>
+              <p>Ativa o modo apresentação; gestos direcionais avançam ou voltam slides.</p>
+            </div>
+            <div class="config-item">
+              <code>ESC</code>
+              <p>Encerra o aplicativo e libera a câmera.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section" id="configuration">
+          <div class="section-label">Configuração</div>
+          <h2>Ajuste o comportamento sem alterar a arquitetura.</h2>
+          <p class="docs-lede">
+            As configurações permanentes ficam em <code>config.py</code>. Durante a
+            execução, pressione <code>S</code> para abrir os controles mais usados.
+          </p>
+
+          <div class="config-list">
+            <div class="config-item">
+              <code>CAMERA_*</code>
+              <p>Seleciona a câmera, resolução e FPS alvo.</p>
+            </div>
+            <div class="config-item">
+              <code>CURSOR_ANCHOR</code>
+              <p>Define qual ponto anatômico conduz o cursor.</p>
+            </div>
+            <div class="config-item">
+              <code>PINCH_*</code>
+              <p>Controla a sensibilidade e os limites dos gestos de pinça.</p>
+            </div>
+            <div class="config-item">
+              <code>SMOOTHING_*</code>
+              <p>Ajusta o One Euro Filter entre estabilidade e resposta.</p>
+            </div>
+            <div class="config-item">
+              <code>SCREEN_MARGIN_*</code>
+              <p>Calibra o alcance das bordas e dos cantos da tela.</p>
+            </div>
+            <div class="config-item">
+              <code>HOLOGRAM_*</code>
+              <p>Configura backend, cor, opacidade e FPS do overlay opcional.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section" id="troubleshooting">
+          <div class="section-label">Soluções rápidas</div>
+          <h2>Problemas comuns.</h2>
+
+          <div class="troubleshooting">
+            <details>
+              <summary>Windows: "avmc não é reconhecido"</summary>
+              <div>
+                <p>O instalador novo do Python (padrão no 3.14) não coloca a pasta <code>Scripts</code> no PATH. Rode uma vez:</p>
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>powershell</span>
+                    <button type="button" data-copy-target="fix-avmc-path">Copiar</button>
+                  </div>
+                  <pre id="fix-avmc-path"><code>py -m avmc</code></pre>
+                </div>
+                <p>O AVMC abre e adiciona essa pasta ao PATH do seu usuário. Depois, num terminal novo, <code>avmc</code> funciona normalmente.</p>
+              </div>
+            </details>
+            <details>
+              <summary>A câmera não abre</summary>
+              <div>
+                <p>Feche aplicativos que estejam usando a webcam e confira as permissões de câmera do sistema.</p>
+                <p>Se houver mais de uma câmera, altere o índice em <code>CAMERA_INDEX</code>.</p>
+              </div>
+            </details>
+            <details>
+              <summary>A mão aparece, mas o cursor não se move</summary>
+              <div>
+                <p>No macOS, libere Acessibilidade para o terminal ou aplicativo usado. Em Linux, confirme que a sessão é X11.</p>
+              </div>
+            </details>
+            <details>
+              <summary>O cursor está tremendo</summary>
+              <div>
+                <p>Melhore a iluminação, afaste um pouco a mão e selecione o perfil <em>stable</em> ou <em>smooth</em> no painel aberto pela tecla <code>S</code>.</p>
+              </div>
+            </details>
+            <details>
+              <summary>O MediaPipe falha ao importar</summary>
+              <div>
+                <p>Confirme que o ambiente virtual está ativo e reinstale as versões declaradas pelo projeto:</p>
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>terminal</span>
+                    <button type="button" data-copy-target="repair-deps">Copiar</button>
+                  </div>
+                  <pre id="repair-deps"><code>pip install --upgrade --force-reinstall "mediapipe>=0.10.18"</code></pre>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="docs-next">
+            <p>Não encontrou a solução? Abra uma issue com a saída completa do terminal.</p>
+            <a
+              class="button button-secondary"
+              href="https://github.com/ognistie/ai-virtual-mouse-controller/issues"
+              target="_blank"
+              rel="noopener"
+            >
+              Abrir uma issue <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <a class="brand" href="index.html" aria-label="Voltar à página inicial">
+        <span class="brand-symbol" aria-hidden="true">
+          <img src="assets/img/mouse-cursor-brand.jpg" alt="" width="128" height="128">
+        </span>
+        <span class="brand-copy">
+          <strong>AI Virtual Mouse</strong>
+          <small>Controller</small>
+        </span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="#quickstart">Início rápido</a>
+        <a href="#gestures-guide">Gestos</a>
+        <a href="#configuration">Configuração</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=20260728-layout-fix" defer></script>
+</body>
+</html>
